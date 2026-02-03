@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>SHIVAPPA | JAVA BACKEND ARCHITECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --deep-space: #0a0a12;
+            --cyber-black: #121220;
+            --neon-blue: #00f3ff;
+            --quantum-purple: #9d4edd;
+            --cyber-pink: #ff00ff;
+            --matrix-green: #00ff9d;
+            --hologram-blue: rgba(0, 243, 255, 0.1);
+            --hologram-purple: rgba(157, 78, 221, 0.1);
+            --glass-ultra: rgba(255, 255, 255, 0.03);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --text-glow: rgba(0, 243, 255, 0.7);
+            --page-width: min(1000px, 90vw);
+            --page-height: min(650px, 85vh);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--deep-space);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 2000px;
+            cursor: none;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Responsive scaling */
+        @media (max-width: 1600px) {
+            :root {
+                --page-width: min(900px, 85vw);
+                --page-height: min(600px, 80vh);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            :root {
+                --page-width: min(800px, 90vw);
+                --page-height: min(550px, 85vh);
+            }
+            html {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --page-width: min(700px, 92vw);
+                --page-height: min(500px, 88vh);
+            }
+            html {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --page-width: min(95vw, 600px);
+                --page-height: min(90vh, 450px);
+            }
+            html {
+                font-size: 13px;
+            }
+            body {
+                cursor: default;
+            }
+            .cursor, .cursor-follower {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --page-width: 98vw;
+                --page-height: 95vh;
+            }
+            html {
+                font-size: 12px;
+            }
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s, width 0.3s, height 0.3s;
+        }
+
+        .cursor-follower {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.4s;
+        }
+
+        /* 3D Book Container - RESPONSIVE */
+        .book-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 1;
+            padding: 20px;
+        }
+
+        /* Futuristic Pages - RESPONSIVE */
+        .page {
+            position: absolute;
+            width: var(--page-width);
+            height: var(--page-height);
+            max-width: 1000px;
+            max-height: 650px;
+            min-width: 280px;
+            min-height: 400px;
+            background: linear-gradient(145deg, rgba(18, 18, 32, 0.95), rgba(10, 10, 18, 0.95));
+            border-radius: 20px;
+            overflow: hidden;
+            transform-origin: center;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            display: none;
+            z-index: 2;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 0 1px rgba(255, 255, 255, 0.03),
+                0 0 30px rgba(0, 243, 255, 0.05);
+        }
+
+        .page.active {
+            display: flex;
+            transform: rotateY(0deg) translateZ(0px) scale(1);
+            animation: pageActive 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .page.prev {
+            display: flex;
+            transform: rotateY(-20deg) translateX(-35%) translateZ(-150px) scale(0.85);
+            opacity: 0.5;
+            filter: blur(2px) brightness(0.6);
+        }
+
+        .page.next {
+            display: flex;
+            transform: rotateY(20deg) translateX(35%) translateZ(-150px) scale(0.85);
+            opacity: 0.5;
+            filter: blur(2px) brightness(0.6);
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 768px) {
+            .page.prev,
+            .page.next {
+                display: none !important;
+            }
+            .page.active {
+                transform: rotateY(0deg) translateZ(0px) scale(1) !important;
+                animation: none !important;
+            }
+        }
+
+        @keyframes pageActive {
+            0% { transform: rotateY(10deg) scale(0.95); opacity: 0; }
+            100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+        }
+
+        /* Page Content - RESPONSIVE */
+        .page-content {
+            width: 100%;
+            height: 100%;
+            padding: clamp(20px, 5vw, 70px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-blue) transparent;
+        }
+
+        /* Mobile scrollbar */
+        @media (max-width: 768px) {
+            .page-content {
+                padding: clamp(15px, 4vw, 40px);
+            }
+        }
+
+        /* Navigation - RESPONSIVE */
+        .cyber-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            background: rgba(10, 10, 18, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 15px 25px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 95vw;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .cyber-nav {
+                padding: 12px 20px;
+                gap: 10px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cyber-nav {
+                padding: 10px 15px;
+                gap: 8px;
+                bottom: 15px;
+            }
+        }
+
+        .nav-btn {
+            width: clamp(50px, 10vw, 70px);
+            height: clamp(50px, 10vw, 70px);
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-size: clamp(18px, 4vw, 26px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        /* Page 1 - Cover RESPONSIVE */
+        .title-glitch {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: clamp(10px, 3vw, 20px);
+            position: relative;
+        }
+
+        .subtitle-cyber {
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: var(--text-secondary);
+            margin-bottom: clamp(20px, 5vw, 40px);
+            font-weight: 300;
+            letter-spacing: clamp(1px, 1vw, 3px);
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .cyber-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(8px, 2vw, 15px);
+            margin: clamp(20px, 5vw, 40px) 0;
+        }
+
+        .cyber-tag {
+            background: linear-gradient(45deg, rgba(0, 243, 255, 0.1), rgba(157, 78, 221, 0.1));
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 25px);
+            border-radius: 30px;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        /* Page 2 - About RESPONSIVE */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(30px, 5vw, 60px);
+            height: 100%;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .avatar-container {
+            width: min(350px, 80vw, 80vh);
+            height: min(350px, 80vw, 80vh);
+            max-width: 100%;
+            max-height: 100%;
+            position: relative;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--quantum-purple));
+            padding: clamp(5px, 2vw, 10px);
+            margin: 0 auto;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(18, 18, 32, 0.9), rgba(10, 10, 18, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(60px, 15vw, 120px);
+            color: var(--neon-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: clamp(20px, 4vw, 30px);
+            background: linear-gradient(45deg, var(--neon-blue), var(--matrix-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        /* Page 3 - Skills Matrix RESPONSIVE */
+        .skills-matrix {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 4vw, 40px);
+            margin-top: clamp(20px, 4vw, 40px);
+        }
+
+        @media (min-width: 768px) {
+            .skills-matrix {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 3vw, 20px);
+            margin-bottom: clamp(15px, 3vw, 25px);
+            padding: clamp(15px, 3vw, 20px);
+        }
+
+        .skill-icon {
+            width: clamp(40px, 10vw, 60px);
+            height: clamp(40px, 10vw, 60px);
+            border-radius: clamp(10px, 2vw, 15px);
+            font-size: clamp(20px, 5vw, 28px);
+            flex-shrink: 0;
+        }
+
+        .skill-bar-container {
+            height: 8px;
+            max-width: 100%;
+        }
+
+        /* Page 4 - Timeline RESPONSIVE */
+        .cyber-timeline {
+            position: relative;
+            margin-top: clamp(20px, 4vw, 40px);
+            padding-left: clamp(40px, 8vw, 60px);
+        }
+
+        @media (max-width: 480px) {
+            .cyber-timeline {
+                padding-left: 30px;
+            }
+        }
+
+        .timeline-dot {
+            width: clamp(18px, 4vw, 25px);
+            height: clamp(18px, 4vw, 25px);
+            left: clamp(-35px, -6vw, -45px);
+        }
+
+        .timeline-content {
+            padding: clamp(20px, 4vw, 30px);
+        }
+
+        .timeline-company {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+        }
+
+        /* Page 5 - Projects Grid RESPONSIVE */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 4vw, 40px);
+            margin-top: clamp(20px, 4vw, 40px);
+        }
+
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .project-content {
+            padding: clamp(25px, 5vw, 40px);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(6px, 1.5vw, 10px);
+            margin: clamp(15px, 3vw, 25px) 0;
+        }
+
+        .tech-tag {
+            padding: clamp(6px, 1.5vw, 10px) clamp(12px, 3vw, 20px);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+        }
+
+        /* Page 6 - Contact Grid RESPONSIVE */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(30px, 5vw, 60px);
+            height: 100%;
+        }
+
+        @media (min-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: clamp(15px, 3vw, 25px);
+            margin-bottom: clamp(20px, 4vw, 35px);
+            padding: clamp(15px, 4vw, 25px);
+        }
+
+        .contact-icon {
+            width: clamp(50px, 10vw, 70px);
+            height: clamp(50px, 10vw, 70px);
+            font-size: clamp(20px, 4vw, 28px);
+            flex-shrink: 0;
+        }
+
+        /* Form RESPONSIVE */
+        .form-input {
+            padding: clamp(15px, 4vw, 25px);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .submit-btn {
+            padding: clamp(15px, 4vw, 25px);
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+        }
+
+        /* Cyber Cards RESPONSIVE */
+        .cyber-card {
+            padding: clamp(25px, 5vw, 40px);
+            border-radius: clamp(15px, 3vw, 20px);
+        }
+
+        /* Holographic Elements - RESPONSIVE */
+        .hologram {
+            position: absolute;
+            width: min(300px, 40vw);
+            height: min(300px, 40vw);
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--hologram-blue), transparent 70%);
+            filter: blur(min(40px, 10vw));
+            opacity: 0.5;
+            animation: hologramFloat 15s infinite linear;
+            z-index: -1;
+        }
+
+        /* Mobile Landscape Optimization */
+        @media (max-height: 600px) and (orientation: landscape) {
+            :root {
+                --page-height: 85vh;
+            }
+            .title-glitch {
+                font-size: clamp(2rem, 5vh, 3rem);
+            }
+            .cyber-nav {
+                bottom: 10px;
+                padding: 10px 15px;
+            }
+            .page-content {
+                padding: 20px;
+            }
+        }
+
+        /* Tablet Landscape Optimization */
+        @media (min-width: 768px) and (max-height: 800px) {
+            :root {
+                --page-height: 80vh;
+            }
+        }
+
+        /* Large Desktop Optimization */
+        @media (min-width: 2000px) {
+            :root {
+                --page-width: 1200px;
+                --page-height: 750px;
+            }
+            html {
+                font-size: 18px;
+            }
+        }
+
+        /* Accessibility Improvements */
+        @media (prefers-reduced-motion: reduce) {
+            .page, .cyber-card, .skill-icon, .project-card, .contact-item {
+                transition: none !important;
+                animation: none !important;
+            }
+            .hologram {
+                animation: none !important;
+                opacity: 0.1;
+            }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            :root {
+                --text-primary: #ffffff;
+                --text-secondary: #d0d0ff;
+                --neon-blue: #00ffff;
+                --quantum-purple: #ff00ff;
+                --matrix-green: #00ff00;
+            }
+            .cyber-card {
+                border: 2px solid var(--neon-blue);
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .cyber-card:hover,
+            .skill-item:hover,
+            .project-card:hover,
+            .contact-item:hover,
+            .cyber-tag:hover {
+                transform: none !important;
+            }
+            .nav-btn:active {
+                transform: scale(0.95);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                perspective: none !important;
+            }
+            .page {
+                position: relative !important;
+                transform: none !important;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                page-break-inside: avoid;
+            }
+            .cyber-nav {
+                display: none !important;
+            }
+        }
+
+        /* Ensure text is always readable */
+        .page-content p,
+        .page-content li,
+        .page-content span:not(.title-glitch span) {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            line-height: 1.6;
+        }
+
+        /* Prevent text overflow */
+        .text-overflow-protection {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        /* Mobile menu button for small screens */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            background: rgba(10, 10, 18, 0.9);
+            border-radius: 50%;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-size: 24px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+
+        /* Loading screen for better UX */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-space);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Dynamic viewport units for mobile */
+        @supports (height: 100dvh) {
+            :root {
+                --page-height: min(650px, 85dvh);
+            }
+        }
+
+        /* Orientation lock warning */
+        .orientation-warning {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-space);
+            z-index: 999999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) and (orientation: portrait) and (max-height: 500px) {
+            .orientation-warning {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- 3D Book Container -->
+    <div class="book-container" id="bookContainer">
+        <!-- Holographic Elements -->
+        <div class="hologram"></div>
+        <div class="hologram"></div>
+        <div class="hologram"></div>
+
+        <!-- Page 1: Cyber Cover -->
+        <div class="page active" id="page1">
+            <div class="page-content">
+                <div class="cyber-cover">
+                    <div class="title-glitch">
+                        <span>SHIVAPPA</span>
+                        <span>JAVA BACKEND</span>
+                        <span>ARCHITECT</span>
+                    </div>
+                    
+                    <div class="subtitle-cyber">
+                        SPRING BOOT | MICROSERVICES | CLOUD NATIVE
+                    </div>
+                    
+                    <div class="cyber-tags">
+                        <div class="cyber-tag">REST APIs</div>
+                        <div class="cyber-tag">MySQL</div>
+                        <div class="cyber-tag">Docker</div>
+                        <div class="cyber-tag">Kubernetes</div>
+                        <div class="cyber-tag">AWS</div>
+                        <div class="cyber-tag">CI/CD</div>
+                    </div>
+                    
+                    <div class="cyber-card">
+                        <p class="text-overflow-protection">
+                            Building enterprise-grade backend systems with quantum efficiency. 
+                            Specializing in scalable microservices architecture, high-performance APIs, 
+                            and cloud-native solutions for government and enterprise applications.
+                        </p>
+                        <div class="cyber-badge">
+                            <i class="fas fa-bolt"></i>
+                            <span>1+ Years of Cyber Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: About -->
+        <div class="page" id="page2">
+            <div class="page-content">
+                <div class="about-grid">
+                    <div class="cyber-avatar">
+                        <div class="avatar-container">
+                            <div class="avatar-img">
+                                <i class="fas fa-terminal"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <h2>CODE ARCHITECT</h2>
+                        <div class="cyber-card">
+                            <p class="text-overflow-protection">
+                                Java Backend Developer with <strong style="color: var(--neon-blue);">1+ year of quantum experience</strong> in Spring Boot, REST APIs, and distributed systems. 
+                                Architecting scalable solutions for mission-critical applications.
+                            </p>
+                            <p class="text-overflow-protection">
+                                Developed <strong style="color: var(--matrix-green);">Government systems at NIC</strong> and 
+                                <strong style="color: var(--quantum-purple);">Hospital Management ERP applications</strong> at MIMSYSTECH. 
+                                Passionate about solving complex problems with elegant, maintainable code.
+                            </p>
+                            <p class="text-overflow-protection">
+                                Based in <strong style="color: var(--neon-blue);">Bengaluru</strong>, continuously evolving with emerging technologies while maintaining mastery in the Java ecosystem.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Skills Matrix -->
+        <div class="page" id="page3">
+            <div class="page-content">
+                <h2 style="font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: clamp(20px, 4vw, 40px); background: linear-gradient(45deg, var(--neon-blue), var(--matrix-green)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;">SKILLS MATRIX</h2>
+                
+                <div class="skills-matrix">
+                    <div class="skill-category cyber-card">
+                        <h3><i class="fas fa-server"></i> BACKEND CORE</h3>
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fab fa-java"></i></div>
+                            <div class="skill-info">
+                                <div class="skill-name">
+                                    <h4>Java</h4>
+                                    <span>QUANTUM</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar" data-width="96"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-leaf"></i></div>
+                            <div class="skill-info">
+                                <div class="skill-name">
+                                    <h4>Spring Boot</h4>
+                                    <span>ADVANCED</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar" data-width="92"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-code"></i></div>
+                            <div class="skill-info">
+                                <div class="skill-name">
+                                    <h4>REST APIs</h4>
+                                    <span>EXPERT</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar" data-width="94"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category cyber-card">
+                        <h3><i class="fas fa-database"></i> DATA & DEVOPS</h3>
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-database"></i></div>
+                            <div class="skill-info">
+                                <div class="skill-name">
+                                    <h4>MySQL</h4>
+                                    <span>ADVANCED</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar" data-width="90"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fab fa-docker"></i></div>
+                            <div class="skill-info">
+                                <div class="skill-name">
+                                    <h4>Docker</h4>
+                                    <span>INTERMEDIATE</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar" data-width="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+                            <div class="skill-info">
+                                <div class="skill-name">
+                                    <h4>AWS</h4>
+                                    <span>INTERMEDIATE</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar" data-width="80"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Experience Timeline -->
+        <div class="page" id="page4">
+            <div class="page-content">
+                <h2 style="font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: clamp(20px, 4vw, 40px); background: linear-gradient(45deg, var(--neon-blue), var(--matrix-green)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;">EXPERIENCE TIMELINE</h2>
+                
+                <div class="cyber-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content cyber-card">
+                            <div class="timeline-date"><i class="far fa-calendar"></i> 2023 - PRESENT</div>
+                            <h3 class="timeline-company">NIC – GOVERNMENT OF INDIA</h3>
+                            <p class="timeline-role">JAVA BACKEND ARCHITECT</p>
+                            <p class="text-overflow-protection">Architected and developed mission-critical backend systems for government applications using Spring Boot microservices. Implemented security protocols and scalable solutions for sensitive data handling.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content cyber-card">
+                            <div class="timeline-date"><i class="far fa-calendar"></i> 2022 - 2023</div>
+                            <h3 class="timeline-company">MIMSYSTECH</h3>
+                            <p class="timeline-role">BACKEND SUPPORT – HOSPITAL ERP</p>
+                            <p class="text-overflow-protection">Engineered backend solutions for Hospital Management ERP system using Java, Spring Boot, and MySQL. Optimized database queries and implemented REST APIs with role-based access control.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content cyber-card">
+                            <div class="timeline-date"><i class="far fa-calendar"></i> 2021 - 2022</div>
+                            <h3 class="timeline-company">KODNEST</h3>
+                            <p class="timeline-role">JAVA BACKEND DEVELOPMENT INTERNSHIP</p>
+                            <p class="text-overflow-protection">Completed intensive quantum training in Java backend development. Built multiple enterprise projects using Spring Boot, REST APIs, and modern architectural patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Projects Grid -->
+        <div class="page" id="page5">
+            <div class="page-content">
+                <h2 style="font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: clamp(20px, 4vw, 40px); background: linear-gradient(45deg, var(--neon-blue), var(--matrix-green)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;">QUANTUM PROJECTS</h2>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-content cyber-card">
+                            <h3 class="project-title">HOSPITAL ERP SYSTEM</h3>
+                            <p class="text-overflow-protection">Complete enterprise solution for hospital management with patient records, appointment scheduling, billing, inventory management, and real-time analytics.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Java 11</span>
+                                <span class="tech-tag">Spring Boot</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">REST APIs</span>
+                                <span class="tech-tag">JWT</span>
+                            </div>
+                            <a href="#" class="project-link">VIEW QUANTUM CODE <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-content cyber-card">
+                            <h3 class="project-title">GOVERNMENT PORTAL BACKEND</h3>
+                            <p class="text-overflow-protection">Secure backend system for government citizen services portal with microservices architecture, document processing, and notification services.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Microservices</span>
+                                <span class="tech-tag">Spring Cloud</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">AWS</span>
+                            </div>
+                            <a href="#" class="project-link">ACCESS REPOSITORY <i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Contact -->
+        <div class="page" id="page6">
+            <div class="page-content">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>CONNECT</h2>
+                        
+                        <div class="contact-item cyber-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--neon-blue); margin-bottom: 5px;">QUANTUM MAIL</h3>
+                                <p style="font-size: clamp(0.9rem, 2vw, 1.2rem); color: var(--text-secondary);">shivappa.cyber@quantum.dev</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item cyber-card">
+                            <div class="contact-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--neon-blue); margin-bottom: 5px;">LINKEDIN PROTOCOL</h3>
+                                <p style="font-size: clamp(0.9rem, 2vw, 1.2rem); color: var(--text-secondary);">linkedin.com/in/shivappa-cyber</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item cyber-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--neon-blue); margin-bottom: 5px;">COORDINATES</h3>
+                                <p style="font-size: clamp(0.9rem, 2vw, 1.2rem); color: var(--text-secondary);">Bengaluru, Quantum Hub</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cyber-form cyber-card">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="YOUR NAME" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="QUANTUM MAIL" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="SUBJECT PROTOCOL" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-input" placeholder="MESSAGE TRANSMISSION" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> INITIATE TRANSMISSION
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cyber Navigation -->
+    <div class="cyber-nav">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <div class="page-indicator">
+            <div class="page-dot active" data-page="1"></div>
+            <div class="page-dot" data-page="2"></div>
+            <div class="page-dot" data-page="3"></div>
+            <div class="page-dot" data-page="4"></div>
+            <div class="page-dot" data-page="5"></div>
+            <div class="page-dot" data-page="6"></div>
+        </div>
+        <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        // Hide loading screen
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 1000);
+            
+            // Initialize responsive features
+            initializeResponsiveFeatures();
+        });
+
+        // Initialize responsive features
+        function initializeResponsiveFeatures() {
+            // Update page dimensions on resize
+            function updatePageDimensions() {
+                const pages = document.querySelectorAll('.page');
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                
+                // Calculate optimal dimensions
+                let pageWidth, pageHeight;
+                
+                if (viewportWidth < 768) {
+                    // Mobile
+                    pageWidth = Math.min(viewportWidth * 0.95, 600);
+                    pageHeight = Math.min(viewportHeight * 0.9, 450);
+                } else if (viewportWidth < 1200) {
+                    // Tablet
+                    pageWidth = Math.min(viewportWidth * 0.9, 800);
+                    pageHeight = Math.min(viewportHeight * 0.85, 550);
+                } else {
+                    // Desktop
+                    pageWidth = Math.min(viewportWidth * 0.8, 1000);
+                    pageHeight = Math.min(viewportHeight * 0.8, 650);
+                }
+                
+                // Apply dimensions
+                pages.forEach(page => {
+                    page.style.width = `${pageWidth}px`;
+                    page.style.height = `${pageHeight}px`;
+                });
+                
+                // Adjust font sizes for very small screens
+                if (viewportWidth < 400) {
+                    document.documentElement.style.fontSize = '12px';
+                } else if (viewportWidth < 768) {
+                    document.documentElement.style.fontSize = '13px';
+                } else {
+                    document.documentElement.style.fontSize = '16px';
+                }
+            }
+            
+            // Initial update
+            updatePageDimensions();
+            
+            // Update on resize
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(updatePageDimensions, 250);
+            });
+            
+            // Update on orientation change
+            window.addEventListener('orientationchange', () => {
+                setTimeout(updatePageDimensions, 100);
+            });
+            
+            // Adjust 3D effects for mobile
+            function adjust3DEffects() {
+                const isMobile = window.innerWidth < 768;
+                const bookContainer = document.getElementById('bookContainer');
+                
+                if (isMobile) {
+                    // Reduce 3D intensity on mobile
+                    bookContainer.style.perspective = '1000px';
+                    document.body.style.perspective = '1000px';
+                } else {
+                    // Full 3D on desktop
+                    bookContainer.style.perspective = '2000px';
+                    document.body.style.perspective = '2000px';
+                }
+            }
+            
+            adjust3DEffects();
+            window.addEventListener('resize', adjust3DEffects);
+            
+            // Touch gesture improvements
+            let touchStartY = 0;
+            document.addEventListener('touchstart', (e) => {
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+            
+            // Prevent page zoom on double-tap
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+            
+            // Improve scroll performance
+            document.querySelectorAll('.page-content').forEach(content => {
+                content.style.webkitOverflowScrolling = 'touch';
+            });
+            
+            // Adjust hologram positions for mobile
+            function adjustHolograms() {
+                const holograms = document.querySelectorAll('.hologram');
+                const isMobile = window.innerWidth < 768;
+                
+                holograms.forEach((hologram, index) => {
+                    if (isMobile) {
+                        // Smaller holograms on mobile
+                        hologram.style.width = '150px';
+                        hologram.style.height = '150px';
+                        hologram.style.filter = 'blur(30px)';
+                        hologram.style.opacity = '0.3';
+                    } else {
+                        // Restore original size
+                        hologram.style.width = '';
+                        hologram.style.height = '';
+                        hologram.style.filter = '';
+                        hologram.style.opacity = '';
+                    }
+                });
+            }
+            
+            adjustHolograms();
+            window.addEventListener('resize', adjustHolograms);
+        }
+
+        // Page Navigation (Optimized for mobile)
+        const pages = document.querySelectorAll('.page');
+        const pageDots = document.querySelectorAll('.page-dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const bookContainer = document.getElementById('bookContainer');
+        let currentPage = 1;
+        const totalPages = pages.length;
+        let isAnimating = false;
+
+        // Initialize pages
+        function initializePages() {
+            pages.forEach((page, index) => {
+                const pageNum = index + 1;
+                page.id = `page${pageNum}`;
+                
+                if (pageNum === 1) {
+                    page.classList.add('active');
+                } else if (pageNum === 2 && window.innerWidth >= 768) {
+                    page.classList.add('next');
+                } else {
+                    page.style.display = 'none';
+                }
+            });
+            
+            updatePageIndicators();
+            animateSkillBars();
+        }
+
+        // Navigate to specific page
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages || isAnimating) return;
+            
+            isAnimating = true;
+            
+            // Smooth transition for mobile
+            if (window.innerWidth < 768) {
+                pages.forEach(page => {
+                    page.style.transition = 'transform 0.6s ease, opacity 0.6s ease';
+                });
+            }
+            
+            // Remove classes from all pages
+            pages.forEach(page => {
+                page.classList.remove('active', 'prev', 'next');
+                page.style.display = 'none';
+            });
+            
+            // Add classes based on position
+            pages.forEach((page, index) => {
+                const pageIndex = index + 1;
+                
+                if (pageIndex === pageNum) {
+                    page.style.display = 'flex';
+                    page.classList.add('active');
+                } else if (pageIndex === pageNum - 1 && window.innerWidth >= 768) {
+                    page.style.display = 'flex';
+                    page.classList.add('prev');
+                } else if (pageIndex === pageNum + 1 && window.innerWidth >= 768) {
+                    page.style.display = 'flex';
+                    page.classList.add('next');
+                }
+            });
+            
+            currentPage = pageNum;
+            updatePageIndicators();
+            animateSkillBars();
+            
+            // Reset animation flag
+            setTimeout(() => {
+                isAnimating = false;
+                if (window.innerWidth < 768) {
+                    pages.forEach(page => {
+                        page.style.transition = '';
+                    });
+                }
+            }, 600);
+        }
+
+        // Update page indicators
+        function updatePageIndicators() {
+            pageDots.forEach((dot, index) => {
+                const pageNum = index + 1;
+                if (pageNum === currentPage) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Next page
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        });
+
+        // Previous page
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        });
+
+        // Click on page dots
+        pageDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const pageNum = parseInt(dot.getAttribute('data-page'));
+                goToPage(pageNum);
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (isAnimating) return;
+            
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                if (currentPage < totalPages) {
+                    goToPage(currentPage + 1);
+                }
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                if (currentPage > 1) {
+                    goToPage(currentPage - 1);
+                }
+            } else if (e.key >= '1' && e.key <= '6') {
+                const pageNum = parseInt(e.key);
+                goToPage(pageNum);
+            }
+        });
+
+        // Animate skill bars when page becomes active
+        function animateSkillBars() {
+            if (currentPage === 3) {
+                const skillBars = document.querySelectorAll('.skill-bar');
+                skillBars.forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    setTimeout(() => {
+                        bar.style.width = `${width}%`;
+                    }, 300);
+                });
+            }
+        }
+
+        // Mouse wheel navigation
+        let wheelTimeout;
+        document.addEventListener('wheel', (e) => {
+            if (isAnimating) return;
+            
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                if (e.deltaY > 0) {
+                    if (currentPage < totalPages) {
+                        goToPage(currentPage + 1);
+                    }
+                } else if (e.deltaY < 0) {
+                    if (currentPage > 1) {
+                        goToPage(currentPage - 1);
+                    }
+                }
+            }, 150);
+        }, { passive: true });
+
+        // Touch swipe navigation
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchEndX = 0;
+        let touchEndY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            if (isAnimating) return;
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+        
+        document.addEventListener('touchend', (e) => {
+            if (isAnimating) return;
+            touchEndX = e.changedTouches[0].clientX;
+            touchEndY = e.changedTouches[0].clientY;
+            handleSwipe();
+        }, { passive: true });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diffX = touchStartX - touchEndX;
+            const diffY = Math.abs(touchStartY - touchEndY);
+            
+            // Check if it's a horizontal swipe (not vertical scroll)
+            if (Math.abs(diffX) > diffY && Math.abs(diffX) > swipeThreshold) {
+                if (diffX > 0) {
+                    // Swipe left - next page
+                    if (currentPage < totalPages) {
+                        goToPage(currentPage + 1);
+                    }
+                } else {
+                    // Swipe right - previous page
+                    if (currentPage > 1) {
+                        goToPage(currentPage - 1);
+                    }
+                }
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            initializePages();
+            initializeResponsiveFeatures();
+        });
+
+        // Form submission
+        const contactForm = document.querySelector('.cyber-form');
+        if (contactForm) {
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            
+            submitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Get form inputs
+                const inputs = contactForm.querySelectorAll('input, textarea');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.style.borderColor = 'var(--cyber-pink)';
+                        input.style.boxShadow = '0 0 10px var(--cyber-pink)';
+                    } else {
+                        input.style.borderColor = 'var(--neon-blue)';
+                        input.style.boxShadow = '0 0 0 3px rgba(0, 243, 255, 0.1)';
+                    }
+                });
+                
+                if (isValid) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> TRANSMITTING...';
+                    submitBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        submitBtn.innerHTML = '<i class="fas fa-check"></i> TRANSMISSION SUCCESSFUL';
+                        
+                        setTimeout(() => {
+                            inputs.forEach(input => input.value = '');
+                            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> INITIATE TRANSMISSION';
+                            submitBtn.disabled = false;
+                        }, 2000);
+                    }, 2000);
+                }
+            });
+        }
+
+        // Custom cursor for desktop only
+        if (window.innerWidth >= 768) {
+            const cursor = document.querySelector('.cursor');
+            const cursorFollower = document.querySelector('.cursor-follower');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    cursorFollower.style.left = e.clientX + 'px';
+                    cursorFollower.style.top = e.clientY + 'px';
+                }, 100);
+            });
+        }
+
+        // Add performance optimization
+        function optimizePerformance() {
+            // Use passive listeners for scroll events
+            const options = { passive: true };
+            document.addEventListener('wheel', () => {}, options);
+            document.addEventListener('touchstart', () => {}, options);
+            
+            // Optimize animations
+            document.querySelectorAll('.page, .cyber-card').forEach(el => {
+                el.style.willChange = 'transform';
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            optimizePerformance();
+        });
+    </script>
+</body>
+</html>
